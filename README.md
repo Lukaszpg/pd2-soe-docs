@@ -1,6 +1,6 @@
 # Sanctuary of Exile — Developer Reference
 
-Searchable implementation documentation for classic Project Diablo 2: Sanctuary of Exile. Development baseline: ProjectDiablo 0.0.66 (15 December 2026).
+Searchable implementation documentation for classic Project Diablo 2: Sanctuary of Exile. Development baseline: ProjectDiablo 0.0.68 (development; function 192 native runtime qualification pending).
 
 The site is a dependency-free static website in `docs/`. Open `docs/index.html` locally, or use `python -m http.server 8000 --directory docs` and visit `http://localhost:8000`.
 
