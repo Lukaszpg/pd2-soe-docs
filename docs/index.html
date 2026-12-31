@@ -231,8 +231,10 @@ auralencalc=100 * (100 + stat('skill_duration'.accr)) / 100</code></pre><p>Keep 
 <h3>Verification coverage</h3>
 <p>Open Verification coverage and item list in Output to search enabled unique items and aura references. Validated identifies files with content checks. Read Validation for errors and warnings.</p>
 <ul>
-<li>All 14 TXT tables have required column and row width checks. Skills, States and ItemStatCost require sequential IDs. Properties only has structural checks.</li>
+<li>All 14 TXT tables have required column and row width checks. Skills, States and ItemStatCost require sequential IDs. Properties also links Grand Spectrum to its own displayed stats.</li>
 <li>Skills checks state, stat and prerequisite references. Six registered skills check the expected name, handler, state, first stat and documentation. Tempered Flesh also checks its unique source, extra stats and Strength formula. Decoy checks damage and scaling fields and its missile link.</li>
+<li>Hidden aura items compare Skills formulas and parameters with static TBL text through MonStats.hcIdx and NameStr. Open Validation and select hidden aura items to see the item, skill ID, TBL key and differences. Release checks both datasets. A confirmed mismatch blocks the build. New formulas or wording and unverified unit conversions require review.</li>
+<li>Call and Whisper of the Brotherhood intentionally use 67% gain and 71% loss for the displayed 40% conversion. Grand Spectrum displays its per-jewel value through the regular modifier. The static jewel text describes the shared limit.</li>
 <li>UniqueItems checks enabled item names and aura or hidden aura references in slots 1–12. The three English TBL files have header and entry bounds checks. Levels checks name keys.</li>
 <li>Misc checks duplicate codes and Infernal Map names and destinations for im01 through im09. Compiled checks include their icons. CubeMain flags incomplete enabled recipes. TreasureClassEx checks Infernal Map references and the marked Uber boss block.</li>
 <li>Compilation checks 90 expected BIN names and minimum sizes. Skills, States and ItemStatCost BINs check row counts. Skills.bin checks record size and registered skill IDs, handlers and states.</li>
