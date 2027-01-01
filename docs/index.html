@@ -248,6 +248,7 @@ auralencalc=100 * (100 + stat('skill_duration'.accr)) / 100</code></pre><p>Keep 
 </ul>
 <p>These checks do not simulate combat, verify every item modifier or prove that skills work in game. The DLL repository also has a separate verify.py regression suite for the replay, input guards, town call, Cast on Critical Strike, Marrow and cube changes.</p>
 <h3>Checking Sacreds, Ascendancies and Essences</h3>
+<p>For Sacred Orb of Gloom, <code>curse-effectiveness</code> uses stat 504 and displays Curse Resistance. The recipe check distinguishes it from Curse Effect (265) and Reduced Curse Duration (109).</p>
 <p>Choose Release and click Validate data to check Standard and Damnation together. Use View report to see each dataset’s results. Development checks only the selected dataset. The CLI command <code>.\soe.ps1 validate</code> saves separate JSON reports for both modes.</p>
 <p>Use the filters above the issue list to narrow the results. Counts refer to findings. A single item can appear more than once. Confirmed differences block builds, Quick deploy and packaging.</p>
 <ul>
