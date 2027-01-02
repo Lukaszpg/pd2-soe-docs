@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Set item changes | Copy for patch notes</title>
+<style>body{margin:0;color:black;background:white}header{position:sticky;top:0;background:#f3f5f7;padding:12px 20px;font:14px Arial;user-select:none;border-bottom:1px solid #ddd}button{background:#1b344a;color:white;font:600 14px Arial;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;margin-right:14px}main{padding:10px 0}</style>
+<header><button id="copy">Copy formatted changes</button><span id="status" role="status">Set items &middot; 1 change</span></header>
+<main><span id="notes" style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.3;color:#000;font-weight:400"><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set Items:</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Corrected the alignment of socket previews with HD text enabled</span></main>
+<script>
+const notes=document.getElementById('notes'),msg=document.getElementById('status');
+function selectNotes(){const range=document.createRange();range.selectNodeContents(notes);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
+document.addEventListener('copy',event=>{
+ if(getSelection().containsNode(notes,false)&&event.clipboardData){
+ event.clipboardData.setData('text/html',notes.outerHTML);
+ event.clipboardData.setData('text/plain',notes.innerText);
+ event.preventDefault();
+ }
+});
+document.getElementById('copy').onclick=async()=>{
+ try{
+ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([notes.outerHTML],{type:'text/html'}),'text/plain':new Blob([notes.innerText],{type:'text/plain'})})])
+ }catch{
+ selectNotes();
+ if(!document.execCommand('copy')){msg.textContent='Text selected. Press Ctrl+C, then Ctrl+V in your document.';return}
+ getSelection().removeAllRanges()
+ }
+ msg.textContent='Copied. Paste with Ctrl+V to keep bold headings.';
+};
+</script>
