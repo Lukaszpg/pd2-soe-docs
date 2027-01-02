@@ -288,11 +288,11 @@ auralencalc=100 * (100 + stat('skill_duration'.accr)) / 100</code></pre><p>Keep 
 <p><strong>Save compatibility</strong> &mdash; Back up characters before testing. Downgrades are unsupported. An older build can lose items in the extra rows.</p>
 <h3>Artwork</h3><p>Use frames 0 and 1 of <code>data\global\ui\PANEL\bag.dc6</code> for the headerless panel. Each half is 148 &times; 121 px. Frames 14 and 15 of <code>compendium_btn.dc6</code> are the 30 &times; 26 px button. A B button and plain grid provide access without the new art.</p>
 <p class="provenance">Adapted from SoE-Inventory-Tools. <a href="https://github.com/Lukaszpg/pd2-soe-dll/tree/main/charmbag188">Build and tests</a> &middot; <a href="charmbag188-changes-copy.html">Copy build 188 changes</a></p></article>
-<article id="soe-breakdown" data-group="Local development" data-keywords="192 Standard jewels 191 Charsi Tools of the Trade Hell Malus imbue unlock 190 hotkey Configure Controls Dismantle Damnation breakdown disenchant Misc Chance Exalted shards Skeleton Key Eternal Coin oros exos oroc 177 178 179 180 181 182 183 184 185 Deposit Materials notifications BH jewel fragments jewf dismantleShards UniqueItems SetItems MPQ"><div class="article-top"><span class="eyebrow">Inventory</span><span class="status">Emulator tested · Gameplay pending</span></div><h2>Breakdown button</h2>
-<h3>Build 192 · Dismantle in Standard</h3>
-<p>In Standard, dismantle magic and rare jewels, including mythical jewels, for Jewel Fragments. Unique jewels and all other items stay intact. In Damnation you can also dismantle eligible Uniques and Sets for shards.</p>
+<article id="soe-breakdown" data-group="Local development" data-keywords="193 192 Standard jewels 191 Charsi Tools of the Trade Hell Malus imbue unlock 190 hotkey Configure Controls Dismantle Damnation breakdown disenchant Misc Chance Exalted shards Skeleton Key Eternal Coin oros exos oroc 177 178 179 180 181 182 183 184 185 Deposit Materials notifications BH jewel fragments jewf dismantleShards UniqueItems SetItems MPQ"><div class="article-top"><span class="eyebrow">Inventory</span><span class="status">Emulator tested · Gameplay pending</span></div><h2>Breakdown button</h2>
+<h3>Build 193 · Dismantle in Standard</h3>
+<p>In Standard, only magic, rare and unique jewels can be dismantled. All three qualities give Jewel Fragments. In Damnation, unique jewels give Chance Shards.</p>
 <p>In patchstring.tbl, edit <code>SoEDismantleJewelsTip</code> and <code>SoEJewelsRequiresCharsi</code> for the Standard button and its locked hint. In Damnation use <code>SoEDismantleTip</code> and <code>SoEDismantleRequiresCharsi</code>.</p>
-<p class="provenance">Emulator tested. Live checks pending. <a href="https://github.com/Lukaszpg/pd2-soe-dll/tree/main/jewels192">Implementation and tests</a> &middot; <a href="jewels192-changes-copy.html">Copy build 192 changes</a></p>
+<p class="provenance">Emulator tested. Live checks pending. <a href="https://github.com/Lukaszpg/pd2-soe-dll/tree/main/jewels193">Implementation and tests</a> &middot; <a href="jewels193-changes-copy.html">Copy build 193 changes</a></p>
 <h3>Build 191 · Unlock Dismantle</h3>
 <p>Return the Horadric Malus to Charsi in Hell to unlock Dismantle in either mode. You can save the imbue for later. The same character can then dismantle in Normal, Nightmare and Hell. Characters who have already returned the Malus qualify automatically, even if they used the imbue.</p>
 <p>The dimmed button shows the requirement. You can assign a key before earning the reward. The button and key become active together. A gold message announces the unlock. Edit <code>SoEDismantleUnlocked</code> in patchstring.tbl to change the wording.</p>
@@ -304,7 +304,13 @@ auralencalc=100 * (100 + stat('skill_duration'.accr)) / 100</code></pre><p>Keep 
 <p>The game keeps your existing bindings. The shared DLL retains the binding when you switch modes. The commands <code>.savehotkeys</code> and <code>.loadhotkeys</code> include the new action. Edit <code>HOTKEY_Dismantle</code> in patchstring.tbl to rename the row.</p>
 <p class="provenance">Emulator tested. Live menu and input checks pending. <a href="https://github.com/Lukaszpg/pd2-soe-dll/tree/main/hotkey190">Implementation and tests</a> &middot; <a href="hotkey190-changes-copy.html">Copy build 190 changes</a></p>
 <h3>Jewel rewards</h3>
-<ul><li>Magic and rare regular jewels give 1 Jewel Fragment each.</li><li>Magic mythical jewels give 5 Jewel Fragments. Rare mythical jewels give 10.</li><li>In Damnation, unique jewels give Chance Shards. Most regular uniques give 3. Voices 2, 3 and 4 give 5, as do all mythical uniques including Mythical Onyx.</li></ul>
+<table><thead><tr><th>Mode</th><th>Jewel</th><th>Magic</th><th>Rare</th><th>Unique</th></tr></thead><tbody>
+<tr><td>Standard</td><td>Regular</td><td>1 fragment</td><td>3 fragments</td><td>5 fragments</td></tr>
+<tr><td>Standard</td><td>Mythical</td><td>5 fragments</td><td>10 fragments</td><td>15 fragments</td></tr>
+<tr><td>Damnation</td><td>Regular</td><td>1 fragment</td><td>1 fragment</td><td>3 or 5 Chance Shards</td></tr>
+<tr><td>Damnation</td><td>Mythical</td><td>5 fragments</td><td>10 fragments</td><td>5 Chance Shards</td></tr>
+</tbody></table>
+<p>In Damnation, Voices 2, 3 and 4 give 5 Chance Shards. Other regular unique jewels give 3.</p>
 <h3>Where shards and fragments go</h3>
 <ol><li>Matching inventory stacks fill first, up to 50 each. The Cube, stash pages and Misc balance receive no rewards.</li><li>Any remaining shards or fragments form a new inventory stack. Space is checked before removing the item.</li><li>If the inventory is full, only the remainder drops near your character. If delivery fails, the item and existing stacks stay unchanged.</li></ol>
 <p>With stacks of 48 and 49 and no free slot, a reward of five fills both stacks to 50 and drops two shards on the ground. The message reads <q>3 Chance Shards added to inventory and 2 dropped on the ground</q>.</p>
